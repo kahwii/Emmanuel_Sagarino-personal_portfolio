@@ -56,6 +56,89 @@
   window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
   onScroll();
 
+  /* Hero: animated "collaborator" cursors that move around and click */
+  (function(){
+    var layer = document.querySelector('.cursor-layer');
+    var hero = document.querySelector('.hero');
+    if(!layer || !hero || reduceMotion) return;
+    var crew = [
+      { name:'Frontend', c:'#e8578f' },
+      { name:'Backend',  c:'#17968c' },
+      { name:'AI',       c:'#8b7cf6' },
+      { name:'PM',       c:'#e8a33d' }
+    ];
+    var targetSel = ['.hero h1 .accent', '.hero .btn-primary', '.hero .btn-ghost', '.hero-photo', '.hero-badge', '.hero-stat', '.hero-kicker', '.hero-socials a'];
+    var svg = '<svg viewBox="0 0 18 18"><path d="M2 1.5 L2 15 L5.6 11.6 L8.2 17 L10.6 15.9 L8 10.6 L13 10.6 Z"/></svg>';
+    var cursors = [];
+    var running = false;
+    function count(){ return window.innerWidth < 700 ? 2 : crew.length; }
+    function build(){
+      layer.innerHTML = ''; cursors = [];
+      for(var i = 0; i < count(); i++){
+        var el = document.createElement('div');
+        el.className = 'live-cursor';
+        el.style.setProperty('--c', crew[i].c);
+        el.innerHTML = svg + '<span class="ripple"></span><span class="tag">' + crew[i].name + '</span>';
+        layer.appendChild(el);
+        cursors.push({ el:el, color:crew[i].c, timer:null });
+      }
+    }
+    function pickTarget(){
+      var list = [];
+      targetSel.forEach(function(sel){ document.querySelectorAll(sel).forEach(function(t){ if(t.offsetParent) list.push(t); }); });
+      return list[Math.floor(Math.random() * list.length)];
+    }
+    function place(cur, x, y){ cur.el.style.setProperty('--x', x + 'px'); cur.el.style.setProperty('--y', y + 'px'); }
+    function step(cur){
+      if(!running) return;
+      var hb = hero.getBoundingClientRect();
+      var t = pickTarget();
+      var x, y, willClick = false;
+      if(t && Math.random() < 0.7){
+        var r = t.getBoundingClientRect();
+        x = r.left - hb.left + r.width * (0.3 + Math.random() * 0.4);
+        y = r.top - hb.top + r.height * (0.3 + Math.random() * 0.4);
+        willClick = true;
+      } else {
+        x = Math.random() * (hb.width - 120) + 40;
+        y = Math.random() * (hb.height - 80) + 20;
+      }
+      place(cur, x, y);
+      cur.timer = setTimeout(function(){
+        if(willClick && t){
+          cur.el.classList.remove('click'); void cur.el.offsetWidth; cur.el.classList.add('click');
+          t.style.setProperty('--hit-c', cur.color);
+          t.classList.add('cursor-hit');
+          setTimeout(function(){ cur.el.classList.remove('click'); t.classList.remove('cursor-hit'); }, 650);
+        }
+        cur.timer = setTimeout(function(){ step(cur); }, 500 + Math.random() * 1400);
+      }, 1450);
+    }
+    function start(){
+      if(running) return; running = true;
+      var hb = hero.getBoundingClientRect();
+      cursors.forEach(function(cur, i){
+        place(cur, Math.random() * (hb.width - 120) + 40, Math.random() * (hb.height - 80) + 20);
+        setTimeout(function(){ cur.el.classList.add('on'); step(cur); }, 600 + i * 450);
+      });
+    }
+    function stop(){
+      running = false;
+      cursors.forEach(function(cur){ clearTimeout(cur.timer); cur.el.classList.remove('on'); });
+      document.querySelectorAll('.cursor-hit').forEach(function(t){ t.classList.remove('cursor-hit'); });
+    }
+    var heroVisible = false;
+    build();
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ heroVisible = e.isIntersecting; if(heroVisible) start(); else stop(); });
+    }, { threshold:0.15 }).observe(hero);
+    var lastCount = count();
+    window.addEventListener('resize', function(){
+      if(count() !== lastCount){ lastCount = count(); stop(); build(); if(heroVisible) start(); }
+    });
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else if(heroVisible) start(); });
+  })();
+
   /* Mobile drawer */
   var menuBtn = document.getElementById('menuBtn');
   var drawer = document.getElementById('mobileDrawer');
