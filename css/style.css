@@ -451,3 +451,17 @@
   .cursor-hit{ border-radius:8px; box-shadow:0 0 0 2px var(--hit-c) !important; transition:box-shadow .2s; }
   .hero h1 .accent.cursor-hit{ border-radius:4px; }
   @media (prefers-reduced-motion: reduce){ .cursor-layer{ display:none; } }
+
+  /* Cursor polish: smoother glide, action labels, dodge */
+  .live-cursor{ transition:transform 1.5s cubic-bezier(.65,0,.25,1), opacity .5s; }
+  .live-cursor.dodge{ transition:transform .35s cubic-bezier(.22,1,.36,1), opacity .5s; }
+  .live-cursor .tag{ display:inline-flex; align-items:center; gap:0; overflow:hidden; }
+  .live-cursor .tag b{ font-weight:600; }
+  .live-cursor .tag em{ font-style:normal; font-weight:500; opacity:.92; max-width:0; white-space:nowrap; transition:max-width .35s var(--ease), margin .35s var(--ease); }
+  .live-cursor.talk .tag em{ max-width:140px; margin-left:6px; }
+  .live-cursor.talk .tag em::before{ content:'· '; }
+  .live-cursor .tag{ animation:tagPop .4s var(--ease) both; }
+  @keyframes tagPop{ from{ transform:scale(.6); opacity:0; } to{ transform:none; opacity:1; } }
+  .hero-stat.cursor-hit b{ animation:statBump .45s var(--ease); transform-origin:left center; }
+  @keyframes statBump{ 40%{ transform:scale(1.08); } }
+  .live-cursor .tag em{ display:inline-block; overflow:hidden; vertical-align:bottom; }

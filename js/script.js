@@ -56,21 +56,30 @@
   window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
   onScroll();
 
-  /* Hero: animated "collaborator" cursors that move around and click */
+  /* Hero: animated "collaborator" cursors that move around, click, and report what they did */
   (function(){
     var layer = document.querySelector('.cursor-layer');
     var hero = document.querySelector('.hero');
     if(!layer || !hero || reduceMotion) return;
     var crew = [
-      { name:'Frontend', c:'#e8578f' },
-      { name:'Backend',  c:'#17968c' },
-      { name:'AI',       c:'#8b7cf6' },
-      { name:'PM',       c:'#e8a33d' }
+      { name:'Frontend', c:'#e8578f', acts:['styling UI', 'fixing layout', 'animating'] },
+      { name:'Backend',  c:'#17968c', acts:['API ✓', 'query optimized', 'deploying'] },
+      { name:'AI',       c:'#8b7cf6', acts:['indexing', 'citing sources', 'retrieving'] },
+      { name:'PM',       c:'#e8a33d', acts:['reviewing', 'shipped ✓', 'planning sprint'] }
     ];
-    var targetSel = ['.hero h1 .accent', '.hero .btn-primary', '.hero .btn-ghost', '.hero-photo', '.hero-badge', '.hero-stat', '.hero-kicker', '.hero-socials a'];
+    // Where each target should be "touched": right edge for text, inside for boxes
+    var targets = [
+      { sel:'.hero h1 .accent', at:'end' },
+      { sel:'.hero .btn-primary', at:'in' },
+      { sel:'.hero .btn-ghost', at:'in' },
+      { sel:'.hero-photo', at:'in' },
+      { sel:'.hero-badge', at:'in' },
+      { sel:'.hero-stat', at:'in' },
+      { sel:'.hero-socials a', at:'in' }
+    ];
     var svg = '<svg viewBox="0 0 18 18"><path d="M2 1.5 L2 15 L5.6 11.6 L8.2 17 L10.6 15.9 L8 10.6 L13 10.6 Z"/></svg>';
-    var cursors = [];
-    var running = false;
+    var cursors = [], running = false, heroVisible = false, busy = [];
+    var mouse = { x:-999, y:-999 };
     function count(){ return window.innerWidth < 700 ? 2 : crew.length; }
     function build(){
       layer.innerHTML = ''; cursors = [];
@@ -78,56 +87,74 @@
         var el = document.createElement('div');
         el.className = 'live-cursor';
         el.style.setProperty('--c', crew[i].c);
-        el.innerHTML = svg + '<span class="ripple"></span><span class="tag">' + crew[i].name + '</span>';
+        el.innerHTML = svg + '<span class="ripple"></span><span class="tag"><b>' + crew[i].name + '</b><em></em></span>';
         layer.appendChild(el);
-        cursors.push({ el:el, color:crew[i].c, timer:null });
+        cursors.push({ el:el, crew:crew[i], timer:null, x:0, y:0 });
       }
     }
-    function pickTarget(){
+    function pick(cur){
       var list = [];
-      targetSel.forEach(function(sel){ document.querySelectorAll(sel).forEach(function(t){ if(t.offsetParent) list.push(t); }); });
+      targets.forEach(function(t){ document.querySelectorAll(t.sel).forEach(function(el){
+        if(el.offsetParent && busy.indexOf(el) === -1 && el !== cur.last) list.push({ el:el, at:t.at });
+      }); });
       return list[Math.floor(Math.random() * list.length)];
     }
-    function place(cur, x, y){ cur.el.style.setProperty('--x', x + 'px'); cur.el.style.setProperty('--y', y + 'px'); }
+    function place(cur, x, y){ cur.x = x; cur.y = y; cur.el.style.setProperty('--x', x + 'px'); cur.el.style.setProperty('--y', y + 'px'); }
+    function say(cur, text){
+      var em = cur.el.querySelector('em');
+      em.textContent = text;
+      cur.el.classList.add('talk');
+      setTimeout(function(){ cur.el.classList.remove('talk'); }, 1500);
+    }
     function step(cur){
       if(!running) return;
       var hb = hero.getBoundingClientRect();
-      var t = pickTarget();
-      var x, y, willClick = false;
-      if(t && Math.random() < 0.7){
-        var r = t.getBoundingClientRect();
-        x = r.left - hb.left + r.width * (0.3 + Math.random() * 0.4);
-        y = r.top - hb.top + r.height * (0.3 + Math.random() * 0.4);
-        willClick = true;
-      } else {
-        x = Math.random() * (hb.width - 120) + 40;
-        y = Math.random() * (hb.height - 80) + 20;
-      }
+      var t = pick(cur);
+      if(!t){ cur.timer = setTimeout(function(){ step(cur); }, 800); return; }
+      var r = t.el.getBoundingClientRect();
+      var x = t.at === 'end' ? r.right - hb.left - 6 : r.left - hb.left + r.width * (0.35 + Math.random() * 0.4);
+      var y = t.at === 'end' ? r.top - hb.top + r.height * 0.55 : r.top - hb.top + r.height * (0.35 + Math.random() * 0.35);
+      busy.push(t.el); cur.last = t.el;
       place(cur, x, y);
       cur.timer = setTimeout(function(){
-        if(willClick && t){
-          cur.el.classList.remove('click'); void cur.el.offsetWidth; cur.el.classList.add('click');
-          t.style.setProperty('--hit-c', cur.color);
-          t.classList.add('cursor-hit');
-          setTimeout(function(){ cur.el.classList.remove('click'); t.classList.remove('cursor-hit'); }, 650);
-        }
-        cur.timer = setTimeout(function(){ step(cur); }, 500 + Math.random() * 1400);
-      }, 1450);
+        cur.el.classList.remove('click'); void cur.el.offsetWidth; cur.el.classList.add('click');
+        t.el.style.setProperty('--hit-c', cur.crew.c);
+        t.el.classList.add('cursor-hit');
+        if(Math.random() < 0.65) say(cur, cur.crew.acts[Math.floor(Math.random() * cur.crew.acts.length)]);
+        setTimeout(function(){
+          cur.el.classList.remove('click'); t.el.classList.remove('cursor-hit');
+          busy = busy.filter(function(b){ return b !== t.el; });
+        }, 700);
+        cur.timer = setTimeout(function(){ step(cur); }, 900 + Math.random() * 1500);
+      }, 1500);
     }
+    // Cursors politely move out of the way of the visitor's real mouse
+    hero.addEventListener('mousemove', function(e){
+      var hb = hero.getBoundingClientRect();
+      mouse.x = e.clientX - hb.left; mouse.y = e.clientY - hb.top;
+      cursors.forEach(function(cur){
+        var dx = cur.x - mouse.x, dy = cur.y - mouse.y, d = Math.sqrt(dx*dx + dy*dy);
+        if(d < 70 && cur.el.classList.contains('on')){
+          var k = 90 / (d || 1);
+          cur.el.classList.add('dodge');
+          place(cur, cur.x + dx * k * 0.6, cur.y + dy * k * 0.6);
+          setTimeout(function(){ cur.el.classList.remove('dodge'); }, 400);
+        }
+      });
+    });
     function start(){
       if(running) return; running = true;
       var hb = hero.getBoundingClientRect();
       cursors.forEach(function(cur, i){
-        place(cur, Math.random() * (hb.width - 120) + 40, Math.random() * (hb.height - 80) + 20);
-        setTimeout(function(){ cur.el.classList.add('on'); step(cur); }, 600 + i * 450);
+        place(cur, hb.width * (0.2 + 0.6 * Math.random()), hb.height + 40);
+        setTimeout(function(){ if(!running) return; cur.el.classList.add('on'); step(cur); }, 500 + i * 500);
       });
     }
     function stop(){
-      running = false;
-      cursors.forEach(function(cur){ clearTimeout(cur.timer); cur.el.classList.remove('on'); });
+      running = false; busy = [];
+      cursors.forEach(function(cur){ clearTimeout(cur.timer); cur.el.classList.remove('on', 'talk', 'click'); });
       document.querySelectorAll('.cursor-hit').forEach(function(t){ t.classList.remove('cursor-hit'); });
     }
-    var heroVisible = false;
     build();
     new IntersectionObserver(function(entries){
       entries.forEach(function(e){ heroVisible = e.isIntersecting; if(heroVisible) start(); else stop(); });
