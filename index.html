@@ -235,7 +235,7 @@
           <div class="project-index">01</div>
           <div>
             <div class="project-title">PrivacyPH <span class="project-status">solo</span></div>
-            <p class="project-tagline">A Data Privacy Act compliance assistant for Philippine small and medium businesses. Every statement cites the exact section of RA 10173 or the NPC issuance it came from, and it declines to answer when its sources don't cover the question instead of guessing.</p>
+            <p class="project-tagline">A retrieval-augmented assistant over RA 10173, its IRR and 20 NPC issuances currently in force (468 indexed sections). Every statement cites the section it came from, and it declines when its sources do not cover the question.</p>
             <div class="project-tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">pgvector</span><span class="tag">Gemini</span></div>
             <div class="project-metrics">
               <div><b>93.9%</b><span>retrieval accuracy on a 39-question benchmark</span></div>
@@ -255,7 +255,7 @@
           <summary>View case study <span class="chevron">›</span></summary>
           <div class="case-body">
             <div class="case-col"><h4>Problem</h4><p>Small businesses need clear answers about the Data Privacy Act, but a chatbot that sounds confident and is wrong about the law does real harm. Answers had to be traceable to the exact source, and the system had to say so when it didn't know.</p></div>
-            <div class="case-col"><h4>Approach</h4><ul><li>Indexed 25 official issuances as 548 section-level chunks in Supabase with pgvector</li><li>Every claim carries a citation back to its section, and questions outside the sources are declined</li><li>Tried hybrid search, measured it, and rejected it because accuracy dropped from 93.9% to 87.9%</li><li>Falls back from Gemini to Groq, then to showing the source text itself, so users never see an error page</li><li>Solo project built with heavy use of an AI coding assistant: I directed the design decisions, ran every test and benchmark, and verified the results</li></ul></div>
+            <div class="case-col"><h4>Approach</h4><ul><li>Indexed the 22 documents in force (RA 10173, its IRR and 20 NPC issuances) as 468 sections in Supabase with pgvector; 20 of 22 parse by section marker, 2 by heading</li><li>Kept 3 superseded issuances out of search so it can still answer whether a rule is in force</li><li>Every claim carries a citation back to its section, and questions outside the sources are declined</li><li>Tried hybrid search, measured it, and rejected it because accuracy dropped from 93.9% to 87.9%</li><li>Falls back from Gemini to Groq, then to showing the source text itself, so users never see an error page</li><li>Solo project built with heavy use of an AI coding assistant: I directed the design decisions, ran every test and benchmark, and verified the results</li></ul></div>
             <div class="case-col"><h4>Result</h4><p><strong>93.9% retrieval accuracy</strong> on a 39-question benchmark whose questions don't name the issuance they need. <strong>All 78 citations</strong> in the benchmark answers resolve to real sections in the source PDFs, checked by a script with its own negative control. It refused <strong>100% of out-of-corpus</strong> test questions. Covered by 47 unit tests; completed November 2026.</p></div>
           </div>
         </details>
