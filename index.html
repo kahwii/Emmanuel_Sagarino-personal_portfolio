@@ -159,6 +159,7 @@
         <div class="stack-group-title">Languages</div>
         <div class="stack-items">
           <div class="stack-item"><i class="devicon-javascript-plain colored"></i> JavaScript</div>
+          <div class="stack-item"><i class="devicon-typescript-plain colored"></i> TypeScript</div>
           <div class="stack-item"><i class="devicon-php-plain colored"></i> PHP</div>
           <div class="stack-item"><i class="devicon-python-plain colored"></i> Python</div>
           <div class="stack-item"><i class="devicon-dart-plain colored"></i> Dart</div>
@@ -170,6 +171,7 @@
         <div class="stack-group-title">Web &amp; mobile</div>
         <div class="stack-items">
           <div class="stack-item"><i class="devicon-react-original colored"></i> React</div>
+          <div class="stack-item"><i class="devicon-nextjs-plain"></i> Next.js</div>
           <div class="stack-item"><i class="devicon-vitejs-plain colored"></i> Vite</div>
           <div class="stack-item"><i class="devicon-flutter-plain colored"></i> Flutter</div>
           <div class="stack-item"><i class="devicon-php-plain colored"></i> PHP REST APIs</div>
@@ -179,6 +181,8 @@
         <div class="stack-group-title">Data &amp; AI</div>
         <div class="stack-items">
           <div class="stack-item"><i class="devicon-mysql-plain colored"></i> MySQL</div>
+          <div class="stack-item"><i class="devicon-supabase-plain colored"></i> Supabase / pgvector</div>
+          <div class="stack-item"><i aria-hidden="true">◆</i> Gemini / Groq APIs</div>
           <div class="stack-item"><i aria-hidden="true">◆</i> TiDB Cloud</div>
           <div class="stack-item"><i aria-hidden="true">◆</i> LangChain</div>
           <div class="stack-item"><i aria-hidden="true">◆</i> Chroma</div>
@@ -190,6 +194,7 @@
         <div class="stack-items">
           <div class="stack-item"><i class="devicon-docker-plain colored"></i> Docker</div>
           <div class="stack-item"><i class="devicon-git-plain colored"></i> Git</div>
+          <div class="stack-item"><i class="devicon-githubactions-plain colored"></i> GitHub Actions</div>
           <div class="stack-item"><i class="devicon-vercel-original"></i> Vercel</div>
           <div class="stack-item"><i aria-hidden="true">◆</i> Render</div>
         </div>
@@ -223,6 +228,37 @@
         <div class="project-head">
           <div class="project-index">01</div>
           <div>
+            <div class="project-title">PrivacyPH <span class="project-status">solo</span></div>
+            <p class="project-tagline">A Data Privacy Act compliance assistant for Philippine small and medium businesses. Every statement cites the exact section of RA 10173 or the NPC issuance it came from, and it declines to answer when its sources don't cover the question instead of guessing.</p>
+            <div class="project-tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">pgvector</span><span class="tag">Gemini</span></div>
+            <div class="project-metrics">
+              <div><b>93.9%</b><span>retrieval accuracy on a 39-question benchmark</span></div>
+              <div><b>78/78</b><span>citations verified against the source PDFs</span></div>
+              <div><b>100%</b><span>of out-of-scope questions declined</span></div>
+            </div>
+          </div>
+          <div class="project-links">
+            <a class="live-link" href="https://privacyph.vercel.app" target="_blank" rel="noopener" aria-label="View PrivacyPH live site">Live site ↗</a>
+            <a class="icon-link" href="https://github.com/kahwii/privacyph" target="_blank" rel="noopener" aria-label="PrivacyPH repository on GitHub" title="GitHub repository"><i class="devicon-github-original"></i></a>
+          </div>
+        </div>
+        <figure class="project-shot">
+          <img src="assets/privacyph.jpg" alt="PrivacyPH answering a data breach question, with each step cited to an NPC circular section and a list of the authorities it reads" loading="lazy" width="1030" height="862">
+        </figure>
+        <details class="case-study">
+          <summary>View case study <span class="chevron">›</span></summary>
+          <div class="case-body">
+            <div class="case-col"><h4>Problem</h4><p>Small businesses need clear answers about the Data Privacy Act, but a chatbot that sounds confident and is wrong about the law does real harm. Answers had to be traceable to the exact source, and the system had to say so when it didn't know.</p></div>
+            <div class="case-col"><h4>Approach</h4><ul><li>Indexed 25 official issuances as 548 section-level chunks in Supabase with pgvector</li><li>Every claim carries a citation back to its section, and questions outside the sources are declined</li><li>Tried hybrid search, measured it, and rejected it because accuracy dropped from 93.9% to 87.9%</li><li>Falls back from Gemini to Groq, then to showing the source text itself, so users never see an error page</li><li>Solo project built with heavy use of an AI coding assistant: I directed the design decisions, ran every test and benchmark, and verified the results</li></ul></div>
+            <div class="case-col"><h4>Result</h4><p><strong>93.9% retrieval accuracy</strong> on a 39-question benchmark whose questions don't name the issuance they need. <strong>All 78 citations</strong> in the benchmark answers resolve to real sections in the source PDFs, checked by a script with its own negative control. It refused <strong>100% of out-of-corpus</strong> test questions. Covered by 47 unit tests; completed November 2026.</p></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <div class="project-index">02</div>
+          <div>
             <div class="project-title">TCIMS Mandaluyong <span class="project-status">capstone</span></div>
             <p class="project-tagline">Tourism and Cultural Information Management System with Sentiment Analysis, built for the City Culture, Arts and Tourism (CCAT) Office of Mandaluyong City. I led the four-person team as Project Manager and worked as Full-Stack Web Developer.</p>
             <div class="project-tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Docker</span></div>
@@ -247,7 +283,7 @@
 
       <article class="project">
         <div class="project-head">
-          <div class="project-index">02</div>
+          <div class="project-index">03</div>
           <div>
             <div class="project-title">Be@Mandaluyong</div>
             <p class="project-tagline">The tourist-facing web and Android companion to TCIMS. Tourists browse places, check in on site, and leave feedback scored by the sentiment engine; establishments file and track their accreditation from their phone.</p>
@@ -272,7 +308,7 @@
 
       <article class="project">
         <div class="project-head">
-          <div class="project-index">03</div>
+          <div class="project-index">04</div>
           <div>
             <div class="project-title">Retrieval Is the Ceiling — RAG Chatbot</div>
             <p class="project-tagline">A retrieval-augmented chatbot over Philippine consumer-remedy law (RA 7394, 8792, 10642, 11967), built and evaluated as the final project of my NLP elective by a team of three that I led.</p>
@@ -370,7 +406,7 @@
       <div class="ach-grid stagger">
         <div class="ach-card" style="--i:0"><div class="num">4</div><div class="label">people on the capstone team I led as project manager and full-stack web developer</div></div>
         <div class="ach-card" style="--i:1"><div class="num">3</div><div class="label">capstone panel defences completed</div></div>
-        <div class="ach-card" style="--i:2"><div class="num">3</div><div class="label">apps built: a web platform, an Android app, and an AI chatbot</div></div>
+        <div class="ach-card" style="--i:2"><div class="num">4</div><div class="label">apps built: a web platform, an Android app, and two AI chatbots</div></div>
         <div class="ach-card" style="--i:3"><div class="num">+32%</div><div class="label">RAG chatbot answer quality after redesigning the prompt and model</div></div>
       </div>
     </div>

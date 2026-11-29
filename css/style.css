@@ -428,3 +428,10 @@
     .scroll-progress{ display:none; }
   }
   .stagger > *:not(.rv-item){ transition-delay:0s; }
+
+  /* ---------- Project result metrics ---------- */
+  .project-metrics{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:18px; max-width:600px; padding:0; }
+  .project-metrics > div{ border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--surface-dim); }
+  .project-metrics b{ display:block; font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--teal); line-height:1.1; }
+  .project-metrics span{ display:block; margin-top:6px; font-family:var(--font-mono); font-size:11px; line-height:1.45; color:var(--ink-soft); }
+  @media (max-width:560px){ .project-metrics{ grid-template-columns:1fr; } }
