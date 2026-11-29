@@ -190,6 +190,9 @@
           <div class="stack-item"><i aria-hidden="true">◆</i> LangChain</div>
           <div class="stack-item"><i aria-hidden="true">◆</i> Chroma</div>
           <div class="stack-item"><i class="devicon-pytorch-original colored"></i> PyTorch</div>
+          <div class="stack-item"><i class="devicon-pandas-plain colored"></i> pandas / NumPy</div>
+          <div class="stack-item"><i class="devicon-scikitlearn-plain colored"></i> scikit-learn</div>
+          <div class="stack-item"><i class="devicon-streamlit-plain colored"></i> Streamlit</div>
         </div>
       </div>
       <div class="stack-group">
@@ -288,6 +291,37 @@
         <div class="project-head">
           <div class="project-index">03</div>
           <div>
+            <div class="project-title">Shelf Performance Dashboard <span class="project-status">analytics</span></div>
+            <p class="project-tagline">A live analytics dashboard that tells a retail store manager which products belong on a fixed 200-facing shelf. It tests whether price actually drives demand, then runs an optimiser that recommends facings per price tier for a stock budget the manager sets with a slider. Two-person course project for Foundations of Business Analytics; I built the dashboard and the analysis end to end.</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">pandas</span><span class="tag">Plotly</span><span class="tag">SciPy / HiGHS</span></div>
+            <div class="project-metrics">
+              <div><b>+13.61%</b><span>revenue uplift on held-out data the model never saw</span></div>
+              <div><b>2 solvers</b><span>exhaustive search and HiGHS agreed on the optimum</span></div>
+              <div><b>12,575</b><span>transactions analysed across three years</span></div>
+            </div>
+          </div>
+          <div class="project-links">
+            <a class="live-link" href="https://sagarino-patano-shelf.streamlit.app/" target="_blank" rel="noopener" aria-label="View Shelf Performance Dashboard live site">Live site ↗</a>
+            <a class="icon-link" href="https://github.com/kahwii/shelf-performance-dashboard" target="_blank" rel="noopener" aria-label="Shelf Performance Dashboard repository on GitHub" title="GitHub repository"><i class="devicon-github-original"></i></a>
+          </div>
+        </div>
+        <figure class="project-shot">
+          <img src="assets/shelf-dashboard.png" alt="Shelf Performance dashboard showing revenue, revenue per facing, return on stock, a revenue-per-facing chart by price tier, and revenue share by category" loading="lazy" width="1880" height="804">
+        </figure>
+        <details class="case-study">
+          <summary>View case study <span class="chevron">›</span></summary>
+          <div class="case-body">
+            <div class="case-col"><h4>Problem</h4><p>A store manager has a fixed 200-facing shelf and a stock budget, and needs to know how many facings each price tier should get, in facings rather than model coefficients.</p></div>
+            <div class="case-col"><h4>Approach</h4><ul><li>Tested the obvious assumption first: price does not move quantity on this shelf (r = +0.01, p = 0.26), and no predictive model beat a simple mean baseline</li><li>Because prediction failed, switched to a prescriptive approach: an integer optimiser that re-solves whenever the manager moves the budget slider</li><li>Checked the optimum two independent ways, exhaustive search over all 133 feasible mixes and the HiGHS solver, and required them to agree</li><li>Built 5 pages with filters, charts that write their own insight notes from the filtered data, and visible data provenance on every page</li><li>An AI coding assistant wrote the Python to my direction. I made the design and scope decisions and deployed it myself, which surfaced several deployment bugs the assistant's environment missed</li></ul></div>
+            <div class="case-col"><h4>Result</h4><p>On data the model never saw, the recommended shelf mix earned <strong>+13.61% revenue</strong> (95% confidence interval +12.68% to +15.47%). A tested modelling choice also beat the simpler alternative in <strong>all 40</strong> split-half comparisons. These are results on historical data: the mix was never deployed in a real store, and two of the cost assumptions weren't stress-tested.</p></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <div class="project-index">04</div>
+          <div>
             <div class="project-title">Be@Mandaluyong</div>
             <p class="project-tagline">The tourist-facing web and Android companion to TCIMS. Tourists browse places, check in on site, and leave feedback scored by the sentiment engine; establishments file and track their accreditation from their phone.</p>
             <div class="project-tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">React</span></div>
@@ -311,7 +345,7 @@
 
       <article class="project">
         <div class="project-head">
-          <div class="project-index">04</div>
+          <div class="project-index">05</div>
           <div>
             <div class="project-title">Retrieval Is the Ceiling — RAG Chatbot</div>
             <p class="project-tagline">A retrieval-augmented chatbot over Philippine consumer-remedy law (RA 7394, 8792, 10642, 11967), built and evaluated as the final project of my NLP elective by a team of three that I led.</p>
@@ -409,7 +443,7 @@
       <div class="ach-grid stagger">
         <div class="ach-card" style="--i:0"><div class="num">4</div><div class="label">people on the capstone team I led as project manager and full-stack web developer</div></div>
         <div class="ach-card" style="--i:1"><div class="num">3</div><div class="label">capstone panel defences completed</div></div>
-        <div class="ach-card" style="--i:2"><div class="num">4</div><div class="label">apps built: a web platform, an Android app, and two AI chatbots</div></div>
+        <div class="ach-card" style="--i:2"><div class="num">5</div><div class="label">apps built: a web platform, an Android app, two AI chatbots, and an analytics dashboard</div></div>
         <div class="ach-card" style="--i:3"><div class="num">+32%</div><div class="label">RAG chatbot answer quality after redesigning the prompt and model</div></div>
       </div>
     </div>
