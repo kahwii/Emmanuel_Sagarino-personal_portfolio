@@ -465,3 +465,6 @@
   .hero-stat.cursor-hit b{ animation:statBump .45s var(--ease); transform-origin:left center; }
   @keyframes statBump{ 40%{ transform:scale(1.08); } }
   .live-cursor .tag em{ display:inline-block; overflow:hidden; vertical-align:bottom; }
+
+  .cert-name a{ color:inherit; text-decoration:none; border-bottom:1px dashed var(--line-strong); transition:color .2s, border-color .2s; }
+  .cert-name a:hover{ color:var(--teal); border-color:var(--teal); }
