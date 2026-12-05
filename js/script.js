@@ -23,7 +23,7 @@
 
   /* Motion: stagger the items inside each revealed section */
   root.classList.add('js-motion');
-  var itemSelector = '.section-head, .about-copy > p, .principles-card, .stack-group, .gh-activity-card, .project, .course-feature, .commit, .edu-card, .cert-row, .ach-card, .contact-wrap > div, #contactForm';
+  var itemSelector = '.section-head, .about-copy > p, .principles-card, .stack-group, .gh-activity-card, .project, .course-feature, .commit, .edu-card, .cert-row, .ach-card, .testimonial, .contact-wrap > div, #contactForm';
   document.querySelectorAll('.reveal').forEach(function(section){
     section.querySelectorAll(itemSelector).forEach(function(el, i){
       el.classList.add('rv-item');
