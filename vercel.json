@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "emmanuel-sagarino-personal-portfoli.vercel.app" }],
+      "destination": "https://emmanuel-sagarino.is-a.dev/:path*",
+      "permanent": true
+    }
+  ]
+}
